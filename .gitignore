@@ -1,0 +1,30 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# wrangler
+.wrangler/
+
+# environment variables
+.env
+.env.production
+
+# macOS
+.DS_Store
+
+# tooling
+.opencode/
+
+# source clone of the original Chinese tutorial (translation input)
+repo/

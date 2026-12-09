@@ -1,0 +1,28 @@
+{
+  "name": "site",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "node scripts/optimize-images.mjs && astro build && node scripts/fix-lcp-priority.mjs && node scripts/build-sw.mjs",
+    "preview": "astro preview",
+    "astro": "astro",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/sitemap": "^3.7.5",
+    "@astrojs/starlight": "^0.43.1",
+    "@fontsource-variable/mulish": "^5.3.0",
+    "astro": "^7.3.6",
+    "katex": "^0.19.1",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "workbox-build": "^7.4.1",
+    "wrangler": "^4.165.0"
+  }
+}

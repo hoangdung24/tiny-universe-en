@@ -1,0 +1,8 @@
+{
+  "name": "tiny-universe-en",
+  "compatibility_date": "2026-11-17",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

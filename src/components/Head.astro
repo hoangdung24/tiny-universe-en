@@ -1,0 +1,82 @@
+---
+// Starlight's default <head> emits the charset meta, viewport, and theme script.
+// Render it, then add our font preload alongside it.
+import Default from '@astrojs/starlight/components/Head.astro';
+import woff2 from '@fontsource-variable/mulish/files/mulish-latin-wght-normal.woff2?url';
+
+const route = Astro.locals.starlightRoute;
+const site = Astro.site ?? Astro.url;
+const ogImage = new URL('og-image.png', site).href;
+const canonical = new URL(Astro.url.pathname, site).href;
+const { title, description } = route.entry.data;
+
+const isHome = route.id === 'index' || Astro.url.pathname === '/';
+const structuredData = isHome
+	? {
+			'@context': 'https://schema.org',
+			'@type': 'WebSite',
+			name: 'Tiny-Universe',
+			alternateName: 'Tiny-Universe (English)',
+			url: site.href,
+			description,
+			inLanguage: 'en',
+			isBasedOn: 'https://github.com/datawhalechina/tiny-universe',
+		}
+	: {
+			'@context': 'https://schema.org',
+			'@type': 'TechArticle',
+			headline: title,
+			description,
+			url: canonical,
+			inLanguage: 'en',
+			isBasedOn: 'https://github.com/datawhalechina/tiny-universe',
+			publisher: {
+				'@type': 'Organization',
+				name: 'Tiny-Universe',
+				url: site.href,
+			},
+		};
+---
+
+<Default><slot /></Default>
+
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Tiny-Universe: build and train LLM systems from scratch" />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+<link
+	rel="preload"
+	href={woff2}
+	as="font"
+	type="font/woff2"
+	crossorigin="anonymous"
+/>
+
+<script is:inline>
+	// Register the Workbox service worker (see scripts/build-sw.mjs).
+	// Only active in production builds; `astro dev` does not serve /sw.js.
+	if ('serviceWorker' in navigator) {
+		window.addEventListener('load', () => {
+			navigator.serviceWorker.register('/sw.js').catch(() => {});
+		});
+
+		// Cloudflare redirects /foo/index.html to /foo/, so the precache manifest
+		// and the cached copy of a navigated URL use different keys. Turn any
+		// ".html" URL into its canonical directory form before the SW sees it.
+		if (!location.pathname.endsWith('/')) {
+			const path = location.pathname.endsWith('.html')
+				? location.pathname.slice(0, -'index.html'.length)
+				: location.pathname;
+			history.replaceState(history.state, '', path + location.search + location.hash);
+		}
+	}
+</script>
