@@ -210,17 +210,17 @@ self.register_buffer("bias", torch.tril(torch.ones(config.block_size, config.blo
 
 The Attention mechanism can run in parallel and fit long-term dependencies. But one attention computation can only fit one relation. A single Attention mechanism can hardly fit all the relations in a sentence sequence. So the Transformer uses Multi-Head attention. It runs several attention computations on the same data at once. Each attention computation fits a different relation. It concatenates the several results as the final output. This fits language information more fully and deeply.
 
-<div align=center><img src="/images/tinytransformer/figures/transformer_multi-head-attention.png" alt="Multi-head attention: several attention computations run in parallel on the same input, then their results are concatenated" style="zoom:50%;" width="394" height="472" /></div>
+<div align=center><img src="/images/tinytransformer/figures/transformer_multi-head-attention.webp" alt="Multi-head attention: several attention computations run in parallel on the same input, then their results are concatenated" style="zoom:50%;" width="394" height="472" /></div>
 
 In the original paper, the authors also confirmed by experiment that each different attention head in the multi-head computation fits different information in the sentence, as shown below:
 
-<div align=center><img src="/images/tinytransformer/figures/transformer_multi-head-visual.jpg" alt="Two attention heads run self-attention on the same sentence and fit different relations" style="zoom:50%;" width="586" height="597" />	</div>
+<div align=center><img src="/images/tinytransformer/figures/transformer_multi-head-visual.webp" alt="Two attention heads run self-attention on the same sentence and fit different relations" style="zoom:50%;" width="586" height="597" />	</div>
 
 The upper and lower parts are the results of two attention heads doing self-attention on the same sentence sequence. You can see that different attention heads fit different levels of related information. By computing with several attention heads at once, the model fits sentence relations more fully.
 
 The overall computation flow of Multi-Head attention is as follows:
 
-<div align=center><img src="/images/tinytransformer/figures/transformer_multi-head-attention-compute.png" alt="Multi-head attention computation flow: parallel self-attention groups, concatenation, then a linear layer" style="zoom:50%;" width="1283" height="792" /></div>
+<div align=center><img src="/images/tinytransformer/figures/transformer_multi-head-attention-compute.webp" alt="Multi-head attention computation flow: parallel self-attention groups, concatenation, then a linear layer" style="zoom:50%;" width="1283" height="792" /></div>
 
 The so-called multi-head attention mechanism is really just running several groups of self-attention on the original input sequence. Then it concatenates the self-attention results from each group. Then it passes them through a linear layer to get the final output. In formula form:
 
@@ -325,13 +325,13 @@ Machine translation is a classic Seq2Seq task. For example, our input may be "ไป
 
 The Transformer is a classic Seq2Seq model. That is, the model takes a text sequence as input and outputs another text sequence. The overall model structure of the Transformer is shown below:
 
-<div align=center><img src="/images/tinytransformer/figures/transformer_architecture.png" alt="Transformer architecture: an Encoder on the left and a Decoder on the right, with a final linear and Softmax layer" style="zoom:50%;" width="636" height="847" /></div>
+<div align=center><img src="/images/tinytransformer/figures/transformer_architecture.webp" alt="Transformer architecture: an Encoder on the left and a Decoder on the right, with a final linear and Softmax layer" style="zoom:50%;" width="636" height="847" /></div>
 
 As shown, the Transformer consists of one Encoder, one Decoder, plus a Softmax classifier and two encoding layers. In the figure, the left box is the Encoder and the right box is the Decoder.
 
 As a Seq2Seq model, during training the Transformer training data is a set of sentence pairs. The exact subtask can be machine translation, reading comprehension, machine dialogue, and so on. Here we use German to English machine translation as an example. During training, each sentence pair is split into input data and output data. The input data enters the Encoder from the left through the encoding layer, and the output data enters the Decoder from the right through the encoding layer. The main task of the Encoder is to encode the input data and pass it to the Decoder. The Decoder then computes from the history information of the output data and the Encoder output. The result passes through a linear layer and a Softmax classifier to output the probability of the predicted result. The overall logic is shown below:
 
-<div align=center><img src="/images/tinytransformer/figures/transformer_datalink.png" alt="Transformer training data flow: input data enters the Encoder, output data enters the Decoder, then a linear layer and Softmax produce the predicted probabilities" style="zoom:50%;" width="1377" height="762" /></div>
+<div align=center><img src="/images/tinytransformer/figures/transformer_datalink.webp" alt="Transformer training data flow: input data enters the Encoder, output data enters the Decoder, then a linear layer and Softmax produce the predicted probabilities" style="zoom:50%;" width="1377" height="762" /></div>
 
 ### 2.2 Fully Connected Network (FNN)
 
@@ -652,7 +652,7 @@ This shows that this encoding can still represent relative position.
 
 An example of the encoding result above is shown below:
 
-<img src="/images/tinytransformer/figures/position_encoding.png" alt="Positional Embedding" width="1356" height="626" />
+<img src="/images/tinytransformer/figures/position_encoding.webp" alt="Positional Embedding" width="1356" height="626" />
 
 Based on the principle above, we implement a position encoding layer:
 

@@ -6,7 +6,7 @@ description: "Walk through the Qwen2 model internals in PyTorch: config, decoder
 Live session on the Qwen model architecture: [live link](https://meeting.tencent.com/v2/cloud-record/share?id=0be29bb2-0648-4aeb-9baa-c9dc91dfc7a6&from=3&is-single=false&record_type=2)
 
 The overall architecture of Qwen is similar to Llama2, as the figure below shows:
-<img src="/images/qwen-blog/img/framework.JPG" alt="framework diagram" width="4000" height="2250" />  
+<img src="/images/qwen-blog/img/framework.webp" alt="framework diagram" width="4000" height="2250" />  
 
 Notes:   
 - The `tokenizer` converts text into numeric values in the vocabulary.
@@ -95,7 +95,7 @@ if output_hidden_states:
 ### 1.2 Qwen2DecoderLayer
 
 <div align=center>
-    <img src='/images/qwen-blog/img/decoderlayer.png' alt="Qwen2 decoder layer diagram: RMSNorm into attention, then MLP, each with a residual connection" width="328" height="727">
+    <img src='/images/qwen-blog/img/decoderlayer.webp' alt="Qwen2 decoder layer diagram: RMSNorm into attention, then MLP, each with a residual connection" width="328" height="727">
 </div>
 
 #### 1.2.1 Initialization
@@ -156,7 +156,7 @@ return outputs
 
 ### 1.3 Qwen2Attention
 <div align=center>
-    <img src='/images/qwen-blog/img/Qwen2Attention.png' alt="Qwen2 attention block: query, key, and value projections, rotary position embedding, and output projection" width="416" height="744">
+    <img src='/images/qwen-blog/img/Qwen2Attention.webp' alt="Qwen2 attention block: query, key, and value projections, rotary position embedding, and output projection" width="416" height="744">
 </div>
 
 #### 1.3.1 Initialization
@@ -262,7 +262,7 @@ return attn_output, attn_weights, past_key_value
 #### 1.3.3 Detailed Debugging
 ##### 1.3.3.1 GQA
 <div align=center>
-    <img src='/images/qwen-blog/img/GQA.png' alt="Grouped-query attention: several query heads share one key and value head, reducing the KV cache" width="620" height="297">
+    <img src='/images/qwen-blog/img/GQA.webp' alt="Grouped-query attention: several query heads share one key and value head, reducing the KV cache" width="620" height="297">
 </div>
 
 > Main idea: GQA and MQA do not need to store so much kv cache during inference. The kv cache then uses less video memory, so our LLM serving can handle more requests.
@@ -319,20 +319,20 @@ out = out.transpose(1, 2)
 The meaning of position encoding is to give each dim of each token different position information.
 Formula definition:  
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE1.png' alt="Rotary position embedding formula applied to the query and key vectors" width="809" height="324">
+    <img src='/images/qwen-blog/img/ROPE1.webp' alt="Rotary position embedding formula applied to the query and key vectors" width="809" height="324">
 </div> 
 
 Concept: rotary encoding gives each token both relative position information and absolute position information.
 - It can act on $A_{t,s}$ in the form of a self-attention matrix bias. This directly reflects the relative position information of two tokens. It can also be decomposed onto the vectors $q_{t}$ and $k_{s}$, by directly encoding the absolute position of the token.
 - RoPE is essentially a rotation operation on the feature vector. Take a two-dimensional feature vector as an example. For two adjacent tokens, they correspond to the same $\theta$, defined as:  
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE2.png' alt="RoPE as a rotation of a two-dimensional feature vector by angle theta" width="866" height="283">
+    <img src='/images/qwen-blog/img/ROPE2.webp' alt="RoPE as a rotation of a two-dimensional feature vector by angle theta" width="866" height="283">
 </div> 
 
 So the essence is this: the rotated result of $q_{t}$ and $k_{s}$ is $q_{t}$ and $k_{s}$ multiplied by cos, plus $q_{t}$ and $k_{s}$ with flipped dimensions and one negative dimension, multiplied by sin.
 - For high-dimensional vectors, the interleaving of odd and even dimensions is complex. We can now simplify this by splitting the feature dimension in half, as the figure below shows. In the implementation, the operation on the front and back halves is the rotate_half operation: 
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE3.png' alt="Splitting the feature dimension in half to simplify the rotate_half operation" width="777" height="548">
+    <img src='/images/qwen-blog/img/ROPE3.webp' alt="Splitting the feature dimension in half to simplify the rotate_half operation" width="777" height="548">
 </div> 
 
 
@@ -382,24 +382,24 @@ $$
 
 Here, n is the dimension number, and its value range is [0, 1, ..., d/2-1].  
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE4.png' alt="Formula for the rotation angle at each feature dimension" width="1171" height="854">
+    <img src='/images/qwen-blog/img/ROPE4.webp' alt="Formula for the rotation angle at each feature dimension" width="1171" height="854">
 </div> 
 
 Then multiply the generated angle with each position to distinguish the words in a seq. This is in fact equivalent to:
 $$\theta = \left(\frac{i}{10000^{2n/d}}\right)$$  
 Here `i` is the row number.  
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE5.png' alt="Multiplying the generated angle by each position to distinguish tokens in a sequence" width="1147" height="697">
+    <img src='/images/qwen-blog/img/ROPE5.webp' alt="Multiplying the generated angle by each position to distinguish tokens in a sequence" width="1147" height="697">
 </div> 
 
 emb cats the two together and gets the dim dimension. It cycles once per dim/2:  
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE6.png' alt="Concatenating the two halves back into the full feature dimension" width="863" height="604">
+    <img src='/images/qwen-blog/img/ROPE6.webp' alt="Concatenating the two halves back into the full feature dimension" width="863" height="604">
 </div> 
 
 Then, when you take out the position encoding information `cos` and `sin`, you slice out the `seq` part. The 1024 you set earlier is the maximum `pos` encoding. Each time you use it, you only need to take the current `seq_len`. The outer product computed earlier guarantees that every word in `seq` gets a different set of 1024 position encodings.
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE7.png' alt="Outer product that gives every token in the sequence its own position encoding" width="906" height="824">
+    <img src='/images/qwen-blog/img/ROPE7.webp' alt="Outer product that gives every token in the sequence its own position encoding" width="906" height="824">
 </div> 
 
 Apply the rotary embedding:  
@@ -424,7 +424,7 @@ def apply_rotary_pos_emb(q, k, cos, sin, position_ids, unsqueeze_dim=1):
 ```
 Corresponding formula:  
 <div align=center>
-    <img src='/images/qwen-blog/img/ROPE8.png' alt="Applying the rotary embedding to the query and key tensors with cos and sin" width="895" height="814">
+    <img src='/images/qwen-blog/img/ROPE8.webp' alt="Applying the rotary embedding to the query and key tensors with cos and sin" width="895" height="814">
 </div> 
 
 Here the subscript t means the same row, that is the same `seq_len`. This applies to two adjacent elements.
@@ -432,12 +432,12 @@ Here the subscript t means the same row, that is the same `seq_len`. This applie
 ##### 1.3.3.3 Read order attention_mask
 At the first step the token can only see itself. At the second step it can only see 0, 1, and so on. All the other positions are negative infinity. 
 <div align=center>
-    <img src='/images/qwen-blog/img/Mask1.png' alt="Causal attention mask before softmax: future positions are set to negative infinity" width="845" height="757">
+    <img src='/images/qwen-blog/img/Mask1.webp' alt="Causal attention mask before softmax: future positions are set to negative infinity" width="845" height="757">
 </div> 
 
 After softmax, the weight at the negative infinity positions becomes 0. This achieves left-to-right reading only.
 <div align=center>
-    <img src='/images/qwen-blog/img/Mask2.png' alt="Causal attention mask after softmax: future positions become zero, so each token reads only left to right" width="801" height="676">
+    <img src='/images/qwen-blog/img/Mask2.webp' alt="Causal attention mask after softmax: future positions become zero, so each token reads only left to right" width="801" height="676">
 </div> 
 
 - The `attn` shape is (bs,heads,T,T), and the `values` shape is (bs,heads,T,hd). In the end this works out to [30,30]×[30,128], where 30 is the step length of a sentence, that is the total number of words.
@@ -446,7 +446,7 @@ After softmax, the weight at the negative infinity positions becomes 0. This ach
 - The nth step corresponds to n weights. These describe the relations between steps 1 to n, and then compute each dimension.
 - The result of each matrix multiplication is equivalent to the dim of the next word. The score is then judged by the mask. It can use the dim values of the first few words to weight, and then get the value on that dim of the next word.
 <div align=center>
-    <img src='/images/qwen-blog/img/Mask3.png' alt="Weighting the value vectors by the masked attention scores for each output position" width="806" height="723">
+    <img src='/images/qwen-blog/img/Mask3.webp' alt="Weighting the value vectors by the masked attention scores for each output position" width="806" height="723">
 </div> 
 - For the inference process, the queries do not need to be the same length. This is because all weights are dim-dim, and the resulting attention_score is a seq,seq matrix. The weights have nothing to do with the size of seq. They are all parameters of the later dim dimensions.
 - During inference the attention_mask may or may not be present. The model emits one token at a time and concatenates it in a loop to the next position. Each time it takes the last one, which represents the prediction of the next token.
@@ -454,7 +454,7 @@ After softmax, the weight at the negative infinity positions becomes 0. This ach
 ### 1.4 Qwen2 MLP
 
 <div align=center>
-    <img src='/images/qwen-blog/img/MLP1.png' alt="Qwen2 MLP: two parallel Linear layers, one gated by an activation, then multiplied and passed through a third Linear layer" width="268" height="367">
+    <img src='/images/qwen-blog/img/MLP1.webp' alt="Qwen2 MLP: two parallel Linear layers, one gated by an activation, then multiplied and passed through a third Linear layer" width="268" height="367">
 </div>
 
 The input `hidden_state` is sent in parallel into two `Linear` layers. One of them is activated, then multiplied with the other. Finally it passes through one more `Linear` layer and outputs the final result.
@@ -480,7 +480,7 @@ class Qwen2MLP(nn.Module):
 ### 1.5 Qwen2RMSNorm
 Computation formula:
 
-<img src="/images/qwen-blog/img/RMSNorm_formulation.jpg" alt="RMSNorm computation formula" width="400" height="auto">
+<img src="/images/qwen-blog/img/RMSNorm_formulation.webp" alt="RMSNorm computation formula" width="400" height="auto">
 
 Here:
 - $x$ is the `hidden_state` input to the layer.

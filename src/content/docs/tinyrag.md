@@ -27,7 +27,7 @@ What are the basic parts of RAG?
 
 These parts are all the module content of the TinyRAG repository.
 
-<img src="/images/tinyrag/images/rag-learning-overview.png" alt="Overview diagram of the RAG learning module" width="3805" height="1757" />
+<img src="/images/tinyrag/images/rag-learning-overview.webp" alt="Overview diagram of the RAG learning module" width="3805" height="1757" />
 
 Next, let us review the RAG pipeline.
 
@@ -37,7 +37,7 @@ Next, let us review the RAG pipeline.
 
 This is the pipeline in the figure below. The image source is ***[Retrieval-Augmented Generation for Large Language Models: A Survey](https://arxiv.org/pdf/2312.10997.pdf)***
 
-<img src="/images/tinyrag/images/RAG.png" alt="RAG pipeline: indexing, retrieval, and generation" width="1561" height="910" />
+<img src="/images/tinyrag/images/RAG.webp" alt="RAG pipeline: indexing, retrieval, and generation" width="1561" height="910" />
 
 ## 2. Vectorization
 

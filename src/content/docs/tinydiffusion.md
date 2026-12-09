@@ -17,7 +17,7 @@ pip install -r requirements.txt
 
 ## DDPM Formula Review
 
-<img src="/images/tinydiffusion/fig/fig1.png" alt="DDPM Markov chain" width="774" height="137" />
+<img src="/images/tinydiffusion/fig/fig1.webp" alt="DDPM Markov chain" width="774" height="137" />
 
 DDPM is a generative model based on a Markov chain. As the figure above shows, a forward process adds Gaussian noise to the data step by step, until only pure noise remains. A reverse process then recovers the data from the noise step by step.
 
@@ -298,7 +298,7 @@ def add_noise(self, x, t):
 ```
 
 Run `python ddpm/diffusion.py` to plot the step-by-step noising of an image.
-<img src="/images/tinydiffusion/fig/fig2.png" alt="Noising process" width="1500" height="300" />
+<img src="/images/tinydiffusion/fig/fig2.webp" alt="Noising process" width="1500" height="300" />
 
 Finally, we can implement the complete training pipeline. The steps are:
 1. Randomly sample a time step `t`
@@ -382,7 +382,7 @@ def sample(model, scheduler, num_samples, size, device="cpu"):
 ```
 
 Run `python ddpm/sample.py` to load the trained model, generate images and save them as pictures.
-<img src="/images/tinydiffusion/fig/fig3.png" alt="Sampling results" width="1172" height="477" />
+<img src="/images/tinydiffusion/fig/fig3.webp" alt="Sampling results" width="1172" height="477" />
 
 #### 5. Evaluation
 
@@ -526,7 +526,7 @@ Below are the images from the simplified U-Net model used in this project (epoch
 <center>
     <img style="border-radius: 0.3125em;
     box-shadow: 0 2px 4px 0 rgba(34,36,38,.12),0 2px 10px 0 rgba(34,36,38,.08);" 
-    src="/images/tinydiffusion/fig/unet-200.png" alt="Sample images from SimpleUnet after 200 epochs" width="1200" height="800">
+    src="/images/tinydiffusion/fig/unet-200.webp" alt="Sample images from SimpleUnet after 200 epochs" width="1200" height="800">
     <br>
     <div style="color:orange; border-bottom: 1px solid #d9d9d9;
     display: inline-block;
@@ -537,7 +537,7 @@ Below are the images from the simplified U-Net model used in this project (epoch
 <center>
     <img style="border-radius: 0.3125em;
     box-shadow: 0 2px 4px 0 rgba(34,36,38,.12),0 2px 10px 0 rgba(34,36,38,.08);" 
-    src="/images/tinydiffusion/fig/attn-200.png" alt="Sample images from AttentionUnet after 200 epochs" width="1200" height="800">
+    src="/images/tinydiffusion/fig/attn-200.webp" alt="Sample images from AttentionUnet after 200 epochs" width="1200" height="800">
     <br>
     <div style="color:orange; border-bottom: 1px solid #d9d9d9;
     display: inline-block;
@@ -548,7 +548,7 @@ Below are the images from the simplified U-Net model used in this project (epoch
 <center>
     <img style="border-radius: 0.3125em;
     box-shadow: 0 2px 4px 0 rgba(34,36,38,.12),0 2px 10px 0 rgba(34,36,38,.08);" 
-    src="/images/tinydiffusion/fig/unet.png" alt="Sample images from SimpleUnet after 2000 epochs" width="1200" height="800">
+    src="/images/tinydiffusion/fig/unet.webp" alt="Sample images from SimpleUnet after 2000 epochs" width="1200" height="800">
     <br>
     <div style="color:orange; border-bottom: 1px solid #d9d9d9;
     display: inline-block;
@@ -559,7 +559,7 @@ Below are the images from the simplified U-Net model used in this project (epoch
 <center>
     <img style="border-radius: 0.3125em;
     box-shadow: 0 2px 4px 0 rgba(34,36,38,.12),0 2px 10px 0 rgba(34,36,38,.08);" 
-    src="/images/tinydiffusion/fig/attn.png" alt="Sample images from AttentionUnet after 2000 epochs" width="1200" height="800">
+    src="/images/tinydiffusion/fig/attn.webp" alt="Sample images from AttentionUnet after 2000 epochs" width="1200" height="800">
     <br>
     <div style="color:orange; border-bottom: 1px solid #d9d9d9;
     display: inline-block;

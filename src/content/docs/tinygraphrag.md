@@ -203,7 +203,7 @@ with driver.session() as session:
 
 The main flow of GraphRAG is shown in the figure:
 
-<img src="/images/tinygraphrag/images/workflow.png" alt="workflow" width="781" height="861" />
+<img src="/images/tinygraphrag/images/workflow.webp" alt="workflow" width="781" height="861" />
 
 First, let us sort out the working flow of GraphRAG. A core idea of GraphRAG is that we need to turn the document content provided by the user into triplets to build a knowledge graph. Then, at retrieval time, information about the same entity is gathered together. Take the query "What is Xiao Ming's personal information?" as an example. In traditional RAG, this kind of query needs to recall many text segments, and it has problems such as incomplete recall and redundant information. With a graph database, we can directly recall the key entity Xiao Ming and the edges and nodes connected to Xiao Ming to answer the user question. So the problem is solved.
 
@@ -619,7 +619,7 @@ for entity in all_entities:
 
 The entity information we finally get is shown in the figure. The embedding information and community id information will be explained later.
 
-<img src="/images/tinygraphrag/images/entities.png" alt="entities" width="2451" height="1420" />
+<img src="/images/tinygraphrag/images/entities.webp" alt="entities" width="2451" height="1420" />
 
 Now we have finished all the preparation work before importing triplets. Next we can import entities and triplets into the Neo4j database.
 
@@ -686,7 +686,7 @@ for triplet in all_triplets:
 
 The imported graph is shown in the figure:
 
-<img src="/images/tinygraphrag/images/graph.png" alt="graph" width="1247" height="1151" />
+<img src="/images/tinygraphrag/images/graph.webp" alt="graph" width="1247" height="1151" />
 
 After the import, we have built a knowledge graph extracted from the document content. But this graph can only handle questions about one or a few entities. For global questions, such as "How many people are in Xiao Ming's family", the current graph cannot give an answer. So we still need community clustering. We cluster the nodes in the graph to handle global questions.
 
@@ -1047,7 +1047,7 @@ We traverse all nodes in the graph, generate an embedding for each node, and fin
 
 The flow chart of the local query algorithm is shown below.
 
-<img src="/images/tinygraphrag/images/local.png" alt="local" width="709" height="289" />
+<img src="/images/tinygraphrag/images/local.webp" alt="local" width="709" height="289" />
 
 The local query method mainly answers questions that focus on one or a few entities, such as "the life of Sun Wukong" or "the healing properties of cornflower". This method uses a series of steps to extract information closely related to the query from the knowledge graph and the original corpus. Then it builds an accurate context and finally generates a high-quality answer.
 
@@ -1055,7 +1055,7 @@ The system first turns the user query into a vector, to capture its semantic mea
 
 The flow chart of the global query algorithm is shown below.
 
-<img src="/images/tinygraphrag/images/global.png" alt="global" width="804" height="521" />
+<img src="/images/tinygraphrag/images/global.webp" alt="global" width="804" height="521" />
 
 The global query method suits more complex questions, especially queries with a strong structural need that span multiple knowledge graph communities, such as "the connection between Cao Cao and Da Qiao". This type of question is usually hard to solve by focusing on a single entity. It needs a more macro view and hierarchical information integration.
 

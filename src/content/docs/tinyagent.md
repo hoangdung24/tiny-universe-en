@@ -14,7 +14,7 @@ Writing the `Agent` by hand, step by step, helps us understand the structure and
 > Paper: ***[ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)***
 
 <div style="display: flex; justify-content: center;">
-    <img src="/images/tinyagent/images/React.png" alt="ReAct loop: reasoning, action, and observation steps interleaved" style="width: 100%;" width="1477" height="1224">
+    <img src="/images/tinyagent/images/React.webp" alt="ReAct loop: reasoning, action, and observation steps interleaved" style="width: 100%;" width="1477" height="1224">
 </div>
 
 ## Implementation Details
@@ -166,7 +166,7 @@ class Agent:
 ```
 
 <div style="display: flex; justify-content: center;">
-    <img src="/images/tinyagent/images/Agent.png" alt="Agent execution flow: the model alternates between reasoning and tool calls" style="width: 100%;" width="1175" height="977">
+    <img src="/images/tinyagent/images/Agent.webp" alt="Agent execution flow: the model alternates between reasoning and tool calls" style="width: 100%;" width="1175" height="977">
 </div>
 
 ### Step 4: Run the Agent

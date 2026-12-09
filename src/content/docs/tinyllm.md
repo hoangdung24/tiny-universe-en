@@ -6,13 +6,13 @@ description: "Train a small LLaMA2-style language model end to end: train a toke
 This project builds a small language model. It starts with tokenizer training, then model training, then text generation with the model. You need only Numpy and PyTorch, and the GPU memory use is about 2 GB. The images below show the result.
 
 <div align="center">
-    <img src="/images/tinyllm/images/model_show.png" alt="Generated story text from the trained Tiny LLM" style="width: 85%;" width="1120" height="683">
+    <img src="/images/tinyllm/images/model_show.webp" alt="Generated story text from the trained Tiny LLM" style="width: 85%;" width="1120" height="683">
 </div>
 
 The resources for training are small. One GPU is enough, and the GPU memory use is about 2 GB. Training time is short too. A few hours is enough to finish.
 
 <div align="center">
-    <img src="/images/tinyllm/images/nvidia.png" alt="GPU memory use during training, about 2 GB" style="width: 85%;" width="992" height="684">
+    <img src="/images/tinyllm/images/nvidia.webp" alt="GPU memory use during training, about 2 GB" style="width: 85%;" width="992" height="684">
 </div>
 
 ## Usage

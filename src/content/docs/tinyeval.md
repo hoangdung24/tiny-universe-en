@@ -21,7 +21,7 @@ So, this project will unlock each of the confusions above for you, one by one!
 First, you must clarify the basic `pipeline` of an evaluation task. The figure below shows a brief flow of an evaluation task:
 
 <div align=center>
-    <img src="/images/tinyeval/Eval/docs/compass.png" alt="Evaluation pipeline flow: task, metric, prompt, extraction, and score" style="width:70%;" width="1170" height="906">
+    <img src="/images/tinyeval/Eval/docs/compass.webp" alt="Evaluation pipeline flow: task, metric, prompt, extraction, and score" style="width:70%;" width="1170" height="906">
 </div>
 
 

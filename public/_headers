@@ -16,6 +16,10 @@
 /pagefind/*
   Cache-Control: public, max-age=3600
 
+# Chapter figures use stable file names, so a long cache is safe.
+/images/*
+  Cache-Control: public, max-age=31536000
+
 # The OG image is stable but not content-hashed.
 /og-image.png
   Cache-Control: public, max-age=86400
